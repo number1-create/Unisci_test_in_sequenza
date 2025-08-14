@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unisci File di Test</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 40px auto; padding: 25px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        input[type="text"], input[type="file"] {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        button {
+            width: 100%; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 5px;
+            font-size: 16px; cursor: pointer; transition: background-color 0.3s;
+        }
+        button:hover { background-color: #229954; }
+        .flash { padding: 15px; margin-top: 20px; border-radius: 5px; text-align: center; }
+        .flash.error { background-color: #e74c3c; color: white; }
+        small { color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Unisci File di Test</h1>
+
+        <!-- Mostra eventuali messaggi di errore -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/unisci" method="post" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label for="source_files">Seleziona i file .txt da unire</label>
+                <!-- `multiple` permette la selezione di più file -->
+                <input type="file" id="source_files" name="source_files" accept=".txt" required multiple>
+                <small>Puoi selezionare più file tenendo premuto Ctrl (o Cmd su Mac).</small>
+            </div>
+
+            <div class="form-group">
+                <label for="output_filename">Nome del file di output</label>
+                <input type="text" id="output_filename" name="output_filename" value="compendio_full_length_tests.txt">
+            </div>
+            
+            <button type="submit">Unisci e Scarica</button>
+        </form>
+    </div>
+</body>
+</html>
